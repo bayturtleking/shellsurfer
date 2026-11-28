@@ -133,6 +133,11 @@
             background: #14a7e0;
             background: linear-gradient(180deg, rgba(20, 167, 224, 1) 0%, rgba(113, 87, 199, 1) 100%);
         }
+        #butwhy {
+            text-decoration: none;
+            color: blue;
+            margin-top: 15px;
+        }
     </style>
 </head>
 <body>
@@ -148,6 +153,7 @@
             alt="Icon">
         <h1 id="text1">Use Shell Surfer.</h1>
         <button id="button" onclick="dainstallthingy()">Install</button>
+        <a id="butwhy" href="/features">Why use Shell Surfer?</a>
     </section>
     <script>
         const urlparams = new URLSearchParams(window.location.search);
@@ -164,7 +170,7 @@
         let dacoolwords = [
             "Surf the web as quick as a wave...",
             "Surf with more privacy...",
-            "Surf with more customization...",
+            "Surf with deep customization...",
             "Surf with control..."
         ];
         const dathingywithdatex = document.getElementById("datagss");
