@@ -33,8 +33,9 @@
             border: 3px solid rgb(97, 97, 97);
             flex-direction: column;
             gap: 10px;
-            transition: border 150ms;
-            transition: background-position-y 500ms;
+            transition: border 150ms, background-position-y 500ms;
+            content-visibility: auto;
+            contain-intrinsic-size: auto 400px;
         }
 
         .extension:hover {
@@ -108,6 +109,14 @@
         .searchbar input::placeholder {
             color: #aaaaaa;
         }
+
+        #sentineldaa {
+            height: 1px;
+        }
+
+        #statusdaa {
+            color: #aaaaaa;
+        }
     </style>
 </head>
 
@@ -121,88 +130,193 @@
         <p>This is the only place to get official extensions! Don't install from untrusted sites.</p>
         <button onclick="location.href='https://tally.so/r/e5RK2x'">Developers</button>
         <button onclick="gotomanager()">Manage Extensions</button>
-        <button onclick="filterverified()">Official Only</button>
-        <button onclick="document.getElementById('search').value = ''; loadextensions()">Reset</button>
+        <button onclick="onlyverif()">Official Only</button>
+        <button onclick="resetteee()">Reset</button>
     </div>
     <div class="searchbar">
         <input type="text" id="search" placeholder="Search for extensions!" oninput="searcforem()">
     </div>
+    <p id="statusdaa"></p>
     <div class="holdtheextensionss" id="grid"></div>
+    <div id="sentineldaa"></div>
 
     <script>
-        let extensions = [];
-
-        async function loadextensions() {
-            try {
-                const res = await fetch('https://raw.githubusercontent.com/bayturtleking/shellsurfer/main/extensions.json');
-                if (!res.ok) throw new Error();
-                extensions = await res.json();
-            } catch (err) {
-                const res = await fetch('https://cdn.jsdelivr.net/gh/bayturtleking/shellsurfer@refs/heads/main/extensions.json');
-                extensions = await res.json();
+        const curpags = [
+            {
+                urls: [
+                    'https://raw.githubusercontent.com/bayturtleking/shellsurfer/main/extensions/extensions.json',
+                    'https://cdn.jsdelivr.net/gh/bayturtleking/shellsurfer@refs/heads/main/extensions/extensions.json'
+                ],
+                data: null,
+                loadingg: null
+            },
+            {
+                urls: [
+                    'https://raw.githubusercontent.com/bayturtleking/shellsurfer/main/extensions/extensions2.json',
+                    'https://cdn.jsdelivr.net/gh/bayturtleking/shellsurfer@refs/heads/main/extensions/extensions2.json'
+                ],
+                data: null,
+                loadingg: null
             }
-            showww(extensions);
+        ];
+
+        const daextens = document.getElementById("grid");
+        const statusdaa = document.getElementById("statusdaa");
+        let shownn = [];
+        let modee = "all";
+        let runidd = 0;
+        let searchtimerr = null;
+        let sentinelobserverr = null;
+
+        async function grabpagee(n) {
+            const p = curpags[n];
+            if (!p) return [];
+            if (p.data) return p.data;
+            if (!p.loadingg) {
+                p.loadingg = (async () => {
+                    for (const u of p.urls) {
+                        try {
+                            const res = await fetch(u);
+                            if (!res.ok) throw new Error();
+                            const json = await res.json();
+                            if (!Array.isArray(json)) throw new Error();
+                            p.data = json;
+                            return json;
+                        } catch (err) { }
+                    }
+                    p.loadingg = null;
+                    return [];
+                })();
+            }
+            return p.loadingg;
         }
 
-        function searcforem() {
-            const search = document.getElementById("search").value.toLowerCase().trim();
-            showww(extensions.filter(e =>
-                e.title.toLowerCase().includes(search) ||
-                e.description.toLowerCase().includes(search)
-            ));
+        async function takeitallll() {
+            await Promise.all(curpags.map((_, i) => grabpagee(i)));
+        }
+
+        function allloadedd() {
+            return curpags.flatMap(p => p.data || []);
+        }
+
+        function maketheextensvis(ext, i) {
+            const div = document.createElement("div");
+            div.className = "extension";
+
+            const title = document.createElement("h2");
+            title.textContent = ext.title;
+            const descc = document.createElement("p");
+            descc.textContent = ext.description;
+            const version = document.createElement("small");
+            version.textContent = "v" + (ext.version || "1.0.0");
+            const tagg = document.createElement("div");
+
+            if (ext.tag === "Store: Verified" || ext.tag === "Store: Flagged") {
+                const tp = document.createElement("p");
+                tp.className = ext.tag === "Store: Verified" ? "verified" : "flagged";
+                tp.textContent = ext.tag === "Store: Verified" ? "Official" : "Flagged";
+                tagg.appendChild(tp);
+            }
+
+            const dabutonn = document.createElement("button");
+            dabutonn.textContent = "Install";
+            dabutonn.dataset.i = i;
+
+            div.append(title, descc, version, tagg, dabutonn);
+            return div;
         }
 
         function showww(list) {
-            const grid = document.getElementById("grid");
-            grid.innerHTML = "";
+            shownn = list;
+            const frag = document.createDocumentFragment();
+            list.forEach((ext, i) => frag.appendChild(maketheextensvis(ext, i)));
+            daextens.replaceChildren(frag);
+            statusdaa.textContent = list.length ? "" : "None found";
+        }
+        daextens.addEventListener("click", e => {
+            const b = e.target.closest("button");
+            if (!b || b.dataset.i === undefined) return;
+            const ext = shownn[b.dataset.i];
+            if (ext) installextension(ext);
+        });
+        async function loadextensions() {
+            const first = await grabpagee(0);
+            if (!first.length) {
+                statusdaa.textContent = "Couldn't load extensions. Check your connection and hit Reset.";
+                return;
+            }
+            showww(first);
+            aretheyscrollbutnoscrollea();
+        }
+        function aretheyscrollbutnoscrollea() {
+            if (curpags.every(p => p.data)) return;
+            if (sentinelobserverr) sentinelobserverr.disconnect();
+            sentinelobserverr = new IntersectionObserver(async entries => {
+                if (!entries[0].isIntersecting) return;
+                await takeitallll();
+                if (!curpags.every(p => p.data)) return;
+                sentinelobserverr.disconnect();
+                sentinelobserverr = null;
+                if (modee === "all") showww(allloadedd());
+            }, { rootMargin: "600px" });
+            sentinelobserverr.observe(document.getElementById("sentineldaa"));
+        }
 
-            list.forEach(ext => {
-                const div = document.createElement("div");
-                div.className = "extension";
+        function searcforem() {
+            clearTimeout(searchtimerr);
+            searchtimerr = setTimeout(dasearchh, 200);
+        }
 
-                let taghtml = "";
-                if (ext.tag === "Store: Verified") {
-                    taghtml = '<p class="verified">Official</p>';
-                } else if (ext.tag === "Store: Flagged") {
-                    taghtml = '<p class="flagged">Flagged</p>';
-                }
-                const title = document.createElement("h2");
-                title.textContent = ext.title;
-                const descc = document.createElement("p");
-                descc.textContent = ext.description;
-                const version = document.createElement("small");
-                version.textContent = "v" + (ext.version || "1.0.0");
-                const tagg = document.createElement("div");
-                tagg.innerHTML = taghtml;
-                const dabutonn = document.createElement("button");
-                dabutonn.textContent = "Install";
-                dabutonn.addEventListener("click", () => {
-                    installextension(ext);
-                });
-                div.appendChild(title);
-                div.appendChild(descc);
-                div.appendChild(version);
-                div.appendChild(tagg);
-                div.appendChild(dabutonn);
-                grid.appendChild(div);
-            });
+        async function dasearchh() {
+            const search = document.getElementById("search").value.toLowerCase().trim();
+            const myrunn = ++runidd;
+            if (!search) {
+                modee = "all";
+                showww(allloadedd());
+                return;
+            }
+            await takeitallll();
+            if (myrunn !== runidd) return;
+            modee = "search";
+            showww(allloadedd().filter(e =>
+                (e.title || "").toLowerCase().includes(search) ||
+                (e.description || "").toLowerCase().includes(search)
+            ));
+        }
+
+        async function onlyverif() {
+            const myrunn = ++runidd;
+            await takeitallll();
+            if (myrunn !== runidd) return;
+            modee = "verified";
+            showww(allloadedd().filter(e => e.tag === "Store: Verified"));
+        }
+
+        function resetteee() {
+            document.getElementById("search").value = "";
+            runidd++;
+            modee = "all";
+            if (curpags[0].data) {
+                showww(allloadedd());
+                aretheyscrollbutnoscrollea();
+            } else {
+                loadextensions();
+            }
         }
 
         function installextension(ext) {
-            if (ext.tag === null) { ext.tag = "Store"; }
+            const sendd = { ...ext };
+            if (sendd.tag == null) { sendd.tag = "Store"; }
             window.location.href =
                 "/loadurl?load=extension.install." +
-                encodeURIComponent(JSON.stringify(ext));
+                encodeURIComponent(JSON.stringify(sendd));
             alert("Starting download");
         }
 
-        function filterverified() {
-            showww(extensions.filter(e => e.tag === "Store: Verified"));
-        }
         function isevenonssurf() {
             return /ShellSurfer\//.test(navigator.userAgent);
         }
-        function ssurfver_hasnew_ext_features(min = "1.13.0") {
+        function ssurfver_hasnew_ext_features(min = "1.13.1") {
             const mnnfa = navigator.userAgent.match(/ShellSurfer\/(\d+(?:\.\d+)*)/);
             if (!mnnfa) return false;
             const havee = mnnfa[1].split(".").map(Number);
@@ -216,7 +330,7 @@
             return true;
         }
         if (isevenonssurf()) {
-            if (!ssurfver_hasnew_ext_features("1.13.0")) {
+            if (!ssurfver_hasnew_ext_features("1.13.1")) {
                 document.getElementById("notonssurf").textContent = "Your version of Shell Surfer does not include the newest extension API changes. Some extensions may not work. Consider updating!!"
                 document.getElementById("notonssurf").style.display = "block";
             }
