@@ -2,9 +2,9 @@
 {
   "id": "no_more_ai_overview",
   "title": "No More AI Overview",
-  "description": "Gets rid of Google AI overview.",
+  "description": "Gets rid of Google AI overview. May break on Google updates.",
   "version": "1.0.0",
-  "tag": "From third-party source (extension file) (MODIFIED)",
+  "tag": null,
   "enabled": true,
   "runtime": "start",
   "mode": "function",
