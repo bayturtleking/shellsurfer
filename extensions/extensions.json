@@ -100,8 +100,8 @@
     },
     {
   "id": "theshellfarimator",
-  "title": "Shellfari",
-  "description": "Safari-like style for Shell Surfer. Includes a \"fake\" liquid glass effect and and Safari-like icons. -Mator",
+  "title": "Shellfari Style",
+  "description": "Safari-like style for Shell Surfer. Includes a \"fake\" liquid glass effect and and Safari-like icons. Also try ShellfariMax! -Mator",
   "version": "1.0.0",
   "tag": null,
   "enabled": true,
@@ -111,7 +111,7 @@
 },
 {
   "id": "shellfarimax",
-  "title": "ShellfariMax",
+  "title": "ShellfariMax Style",
   "description": "This completely rebuilds the Shell Surfer toolbar to almost flawlessly replicate MacOS 26 Safari. Unlike Shellfari V1, it adds a sidebar, uses real Safari design, and moves the tabs bar. The colours of the toolbar depend on your 'Page Mode' setting (dark or light). Also adds Share, New Tab and Tab Overview buttons, a address bar with a blue safari-like loading line, a favorites bar, and a tab bar that hides with one tab.",
   "version": "1.0.0",
   "tag": "Custom",
