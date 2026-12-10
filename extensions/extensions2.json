@@ -50,6 +50,7 @@
     {
         "id": "not_a_virus",
         "title": "Not A Virus",
+        "whomade": "testaccount",
         "description": "Totally harmless...",
         "version": "1.1.0",
         "tag": "Store: Flagged",
