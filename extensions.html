@@ -221,8 +221,7 @@
             const dabutonn = document.createElement("button");
             dabutonn.textContent = "Install";
             dabutonn.dataset.i = i;
-
-            div.append(title, descc, version, tagg, dabutonn);
+             div.append(title, ...(ext.whomade ? [Object.assign(document.createElement("small"), { textContent: "by " + ext.whomade })] : []), descc, version, tagg, dabutonn);
             return div;
         }
 
@@ -280,6 +279,7 @@
             modee = "search";
             showww(allloadedd().filter(e =>
                 (e.title || "").toLowerCase().includes(search) ||
+                (e.whomade || "").toLowerCase().includes(search) ||
                 (e.description || "").toLowerCase().includes(search)
             ));
         }
