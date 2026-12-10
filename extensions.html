@@ -316,7 +316,7 @@
         function isevenonssurf() {
             return /ShellSurfer\//.test(navigator.userAgent);
         }
-        function ssurfver_hasnew_ext_features(min = "1.13.2") {
+        function ssurfver_hasnew_ext_features(min = "1.13.3") {
             const mnnfa = navigator.userAgent.match(/ShellSurfer\/(\d+(?:\.\d+)*)/);
             if (!mnnfa) return false;
             const havee = mnnfa[1].split(".").map(Number);
@@ -330,7 +330,7 @@
             return true;
         }
         if (isevenonssurf()) {
-            if (!ssurfver_hasnew_ext_features("1.13.2")) {
+            if (!ssurfver_hasnew_ext_features("1.13.3")) {
                 document.getElementById("notonssurf").textContent = "Your version of Shell Surfer does not include the newest extension API changes. Some extensions may not work. Consider updating!!"
                 document.getElementById("notonssurf").style.display = "block";
             }
