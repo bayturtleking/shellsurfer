@@ -2,6 +2,7 @@
     {
   "id": "plusattab",
   "title": "Plus next to tabs",
+    "whomade": "Shell Surfer",
   "description": "Moves the new tab button next to existing tabs and not at the whole other side of the toolbar.",
   "version": "1.0.0",
   "tag": "Store: Verified",
@@ -13,6 +14,7 @@
     {
         "id": "colourful_toolbar",
         "title": "Colourful Toolbar",
+         "whomade": "Shell Surfer",
         "description": "Colourful items on the toolbar",
         "version": "1.1.0",
         "tag": "Store: Verified",
@@ -24,6 +26,7 @@
     {
         "id": "ssurfium",
         "title": "SSurfium Style",
+        "whomade": "(Author name not given)",
         "description": "Makes Shell Surfer look like Chromium. Made for 1.13R+",
         "version": "1.0.1",
         "tag": null,
@@ -35,6 +38,7 @@
     {
   "id": "skeuometallatictheme",
   "title": "SkeuoMetallatic Style",
+                "whomade": "(Author name not given)",
   "description": "A SSurfium-based theme, but skeumorphic and metallic, straight out of the 2000s.",
   "version": "1.0.0",
   "tag": null,
@@ -46,6 +50,7 @@
     {
         "id": "ssurfiumedge",
         "title": "SSurfiumEdge Style",
+                "whomade": "(Author name not given)",
         "description": "Makes Shell Surfer look like Edge Chromium (sharp/box version). Made for 1.13R+",
         "version": "1.1.0",
         "tag": null,
@@ -57,6 +62,7 @@
     {
         "id": "ssurf_radio_button",
         "title": "SSurf Radio on Toolbar",
+                "whomade": "Shell Surfer",
         "description": "Adds a SSurf radio button to the toolbar. 1.11R and newer only.",
         "version": "1.0.0",
         "tag": "Store: Verified",
@@ -68,6 +74,7 @@
     {
         "id": "chat_extension",
         "title": "Live Chat",
+        "whomade": "(Author name not given)",
         "description": "Chat with other users using the extension live! (1.12R+)",
         "version": "1.0.0",
         "tag": null,
@@ -79,6 +86,7 @@
     {
         "id": "adaptive_theme_sync",
         "title": "Adaptive Theme Sync",
+        "whomade": "jakefOomstatefarm",
         "description": "Matches internal pages to your current browser theme and style. Is not official and may have bugs.",
         "version": "1.0.1",
         "tag": null,
@@ -90,6 +98,7 @@
     {
         "id": "cat_theme",
         "title": "Cat Style",
+         "whomade": "(Author name not given)",
         "description": "A cat-tastic style for people who like cats!",
         "version": "1.0.2",
         "tag": null,
@@ -101,6 +110,7 @@
     {
   "id": "theshellfarimator",
   "title": "Shellfari Style",
+ "whomade": "(Author name not given)",
   "description": "Safari-like style for Shell Surfer. Includes a \"fake\" liquid glass effect and and Safari-like icons. Also try ShellfariMax! -Mator",
   "version": "1.0.0",
   "tag": null,
@@ -112,9 +122,10 @@
 {
   "id": "shellfarimax",
   "title": "ShellfariMax Style",
+    "whomade": "(Author name not given)",
   "description": "This completely rebuilds the Shell Surfer toolbar to almost flawlessly replicate MacOS 26 Safari. Unlike Shellfari V1, it adds a sidebar, uses real Safari design, and moves the tabs bar. The colours of the toolbar depend on your 'Page Mode' setting (dark or light). Also adds Share, New Tab and Tab Overview buttons, a address bar with a blue safari-like loading line, a favorites bar, and a tab bar that hides with one tab.",
   "version": "1.0.0",
-  "tag": "Custom",
+  "tag": null,
   "enabled": true,
   "runtime": "start",
   "mode": "function",
@@ -124,6 +135,7 @@
         "id": "ssurf_compact",
         "title": "SSurf Classic Compact Style",
         "description": "Adds a new style that is the same as SSurf Classic but more compact.",
+         "whomade": "(Author name not given)",
         "version": "1.0.0",
         "tag": null,
         "enabled": true,
@@ -134,6 +146,7 @@
     {
         "id": "labelled_buttons",
         "title": "Labelled Buttons",
+         "whomade": "Shell Surfer",
         "description": "Toolbar buttons use text instead of icons",
         "version": "1.2.0",
         "tag": "Store: Verified",
@@ -147,6 +160,7 @@
         "title": "Custom Theme Base (Developers)",
         "description": "This extension is for developers. Modify this extension to create your own Shell Surfer themes. To view default Shell Surfer CSS, go to ssurf://customstyles/ssurf.css. Built for 1.10.4 and up.",
         "version": "1.1.2",
+         "whomade": "Shell Surfer",
         "tag": "Store: Verified",
         "enabled": true,
         "runtime": "start",
@@ -157,6 +171,7 @@
         "id": "everywhere_canvas",
         "title": "Everywhere is your Canvas",
         "description": "Draw on any webpage with toggle (may not work on some versions)",
+                 "whomade": "(Author name not given)",
         "version": "1.0.1",
         "tag": null,
         "enabled": true,
@@ -167,6 +182,7 @@
     {
   "id": "kdebereze",
   "title": "KDE Breeze Style",
+                 "whomade": "(Author name not given)",
   "description": "Makes the browser look like KDE Plasma's breeze theme.",
   "version": "1.0.0",
   "tag": null,
@@ -178,6 +194,7 @@
     {
         "id": "say_hi",
         "title": "Greetings",
+                 "whomade": "(Author name not given)",
         "description": "Says 'hello' in a random language whenever you open the browser",
         "version": "1.0.0",
         "tag": null,
@@ -189,6 +206,7 @@
     {
         "id": "resizable_toolbar",
         "title": "Resizable Everything",
+                 "whomade": "(Author name not given)",
         "description": "Make all elements resizable",
         "version": "1.3.0",
         "tag": null,
@@ -200,6 +218,7 @@
     {
         "id": "global_dark_mode",
         "title": "Global Dark Mode",
+         "whomade": "Shell Surfer",
         "description": "Forces dark mode on pages",
         "version": "1.4.0",
         "tag": "Store: Verified",
@@ -212,6 +231,7 @@
         "id": "classic_bookmarks",
         "title": "Classic Bookmarks",
         "description": "Restores old bookmarks page behavior",
+         "whomade": "Shell Surfer",
         "version": "1.0.1",
         "tag": "Store: Verified",
         "enabled": true,
