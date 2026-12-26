@@ -135,7 +135,7 @@
         "id": "ssurf_compact",
         "title": "SSurf Classic Compact Style",
         "description": "Adds a new style that is the same as SSurf Classic but more compact.",
-         "whomade": "(Author name not given)",
+         "whomade": "shellfey",
         "version": "1.0.0",
         "tag": null,
         "enabled": true,
