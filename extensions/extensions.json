@@ -238,17 +238,5 @@
         "runtime": "page",
         "mode": "function",
         "code": "document.getElementById('bookmarkrow').style.display='none';document.getElementById('bookmarks').onclick=()=>{ipcRenderer.send('load-url','ssurf://bookmarks');};"
-    },
-{
-  "id": "fixsidebar",
-  "title": "Old Themes + Vertical Tabs patch",
-  "whomade": "DudeMan",
-  "description": "Makes many old theme extensions that do not support vertical tabs work with vertical tabs. 1.14R+",
-  "version": "1.0.0",
-  "tag": null,
-  "enabled": true,
-  "runtime": "start",
-  "mode": "function",
-  "code": "(function(){const patchstylee=document.createElement('style');patchstylee.id='sidetabspatch';patchstylee.textContent=\"body.sidetabs #chrome { transform: none !important; backdrop-filter: none !important; }\\nbody.sidetabs #chrome #tabrow { display: flex !important; align-items: stretch !important; gap: 4px !important; padding: 8px !important; }\\nbody.sidetabs.compactsidetabs #chrome #tabrow { padding: 8px 6px !important; }\\nbody.sidetabs #chrome #tabrow #tablist { flex: 0 1 auto !important; align-items: stretch !important; gap: 2px !important; margin: 0 !important; padding: 0 !important; }\\nbody.sidetabs #chrome #tabrow #tablist .browsertab:not(.tgx-spacer) { flex: 0 0 auto !important; width: 100% !important; min-width: 0 !important; max-width: none !important; height: 32px !important; margin: 0 !important; padding: 0 6px 0 10px !important; border-radius: 8px !important; }\\nbody.sidetabs #chrome #tabrow #tablist .browsertab:not(.tgx-spacer)::before, body.sidetabs #chrome #tabrow #tablist .browsertab:not(.tgx-spacer)::after { display: none !important; }\\nbody.sidetabs #chrome #tabrow #tablist .browsertab:not(.tgx-spacer):not(.active):hover { background: rgba(128, 128, 128, 0.28) !important; }\\nbody.sidetabs.compactsidetabs #chrome #tabrow #tablist .browsertab:not(.tgx-spacer) { justify-content: center !important; gap: 4px !important; padding: 0 !important; }\\nbody.sidetabs.compactsidetabs #chrome #tabrow #tablist .browsertab:not(.tgx-spacer) .tabtitle { display: none !important; }\\nbody.sidetabs.compactsidetabs #chrome #tabrow #tablist .browsertab:not(.tgx-spacer):not(.stuckleftab) .tabclose { display: grid !important; position: static !important; transform: none !important; flex: 0 0 auto !important; width: 16px !important; height: 16px !important; margin: 0 !important; opacity: 0.75 !important; }\\nbody.sidetabs #chrome #tabrow #newtab { align-self: stretch !important; width: 100% !important; height: 30px !important; margin: 4px 0 0 !important; border-radius: 8px !important; }\\n\";document.head.appendChild(patchstylee);const alreadyworks=['JustLikeChromium','SSurfiumEdge','Aurora'];const checkthetheme=function(){const thesets=JSON.parse(ipcRenderer.sendSync('storegetsync','browsersettings')||'[]');const stylesheett=document.getElementById('uistylesheet');patchstylee.disabled=!stylesheett||stylesheett.tagName!=='STYLE'||alreadyworks.includes(thesets[12]);};checkthetheme();setInterval(checkthetheme,1000);})();"
-}
+    }
 ]
