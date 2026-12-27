@@ -86,8 +86,8 @@
   {
   "id": "aurorathemea",
   "title": "Aurora Style (AI-gen)",
-  "description": "A modern, dark, and sleek glass style that reacts to every click and mouse movement. MADE WITH AI",
-  "version": "1.0.0",
+  "description": "A modern, dark, and sleek glass style that reacts to every click and mouse movement. Supports light mode. MADE WITH AI",
+  "version": "1.0.1",
   "tag": null,
   "enabled": true,
   "whomade": "Elephantrary",
